@@ -1,27 +1,30 @@
-"use client"
+"use client";
 
-import { QrCode, ExternalLink, Share2, Check, Loader2 } from "lucide-react"
-import QRCodeSVG from "react-qr-code"
-import { useState } from "react"
-import Image from "next/image"
+import { QrCode, ExternalLink, Share2, Check, Loader2 } from "lucide-react";
+import QRCodeSVG from "react-qr-code";
+import { useState } from "react";
+import Image from "next/image";
 
 export default function TryDemoCard() {
-  const [copied, setCopied] = useState(false)
-  const [shared, setShared] = useState(false)
-  const [loading, setLoading] = useState({ signup: false, share: false })
+  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
+  const [loading, setLoading] = useState({ signup: false, share: false });
 
   // Fixed URL for the demo - always points to the home page
   const getDemoUrl = () => {
     // In a real app, you'd use the actual domain
     // For demo purposes, we'll use a placeholder domain
-    const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://example.com"
-    return baseUrl // Always point to home page
-  }
+    const baseUrl =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://example.com";
+    return baseUrl; // Always point to home page
+  };
 
-  const demoUrl = getDemoUrl()
+  const demoUrl = getDemoUrl();
 
   const handleShare = async () => {
-    setLoading((prev) => ({ ...prev, share: true }))
+    setLoading((prev) => ({ ...prev, share: true }));
 
     if (navigator.share) {
       try {
@@ -29,41 +32,41 @@ export default function TryDemoCard() {
           title: "Try This Mobile Demo",
           text: "Check out this mobile app demo",
           url: demoUrl,
-        })
-        setShared(true)
-        setTimeout(() => setShared(false), 2000)
+        });
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
       } catch (error) {
         // User cancelled or error occurred, fall back to copy
-        handleCopy()
+        handleCopy();
       }
     } else {
       // Fallback to copy to clipboard
-      handleCopy()
+      handleCopy();
     }
 
-    setLoading((prev) => ({ ...prev, share: false }))
-  }
+    setLoading((prev) => ({ ...prev, share: false }));
+  };
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(demoUrl)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(demoUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (error) {
-      console.error("Failed to copy:", error)
+      console.error("Failed to copy:", error);
     }
-  }
+  };
 
   const handleSignUp = () => {
-    setLoading((prev) => ({ ...prev, signup: true }))
+    setLoading((prev) => ({ ...prev, signup: true }));
 
     // Simulate a brief loading state before opening the link
     setTimeout(() => {
       // In a real app, this would navigate to the actual ProtoFrame signup
-      window.open("https://protoframe.com/signup", "_blank")
-      setLoading((prev) => ({ ...prev, signup: false }))
-    }, 500)
-  }
+      window.open("https://protoframe.app/?utm=registered", "_blank");
+      setLoading((prev) => ({ ...prev, signup: false }));
+    }, 500);
+  };
 
   return (
     <div className="card-interactive-layered rounded-xl p-6 mb-8">
@@ -72,12 +75,17 @@ export default function TryDemoCard() {
           <QrCode className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
         </div>
         <div>
-          <h3 className="font-semibold text-lg text-foreground">Try This Demo</h3>
-          <p className="text-sm text-muted-foreground">Scan to open on mobile</p>
+          <h3 className="font-semibold text-lg text-foreground">
+            Try This Demo
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            Scan to open on mobile
+          </p>
         </div>
       </div>
       <p className="text-sm text-foreground/80 mb-6">
-        Scan this QR code with your mobile device to experience the full mobile app on your phone.
+        Scan this QR code with your mobile device to experience the full mobile
+        app on your phone.
       </p>
 
       {/* QR Code - Responsive to both width and height with min/max constraints */}
@@ -148,12 +156,16 @@ export default function TryDemoCard() {
               ) : shared ? (
                 <>
                   <Check className="w-4 h-4 flex-shrink-0 text-emerald-400" />
-                  <span className="truncate text-emerald-400 font-medium">Shared!</span>
+                  <span className="truncate text-emerald-400 font-medium">
+                    Shared!
+                  </span>
                 </>
               ) : copied ? (
                 <>
                   <Check className="w-4 h-4 flex-shrink-0 text-emerald-400" />
-                  <span className="truncate text-emerald-400 font-medium">Copied!</span>
+                  <span className="truncate text-emerald-400 font-medium">
+                    Copied!
+                  </span>
                 </>
               ) : (
                 <>
@@ -166,5 +178,5 @@ export default function TryDemoCard() {
         </div>
       </div>
     </div>
-  )
+  );
 }

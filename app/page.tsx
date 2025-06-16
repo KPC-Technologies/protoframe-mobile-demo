@@ -1,16 +1,20 @@
-import { getHeroCards } from "@/actions/hero-actions"
-import { getThemes } from "@/actions/theme-actions"
-import { getFounders } from "@/actions/founder-actions"
-import HeroSection from "../components/hero-section"
-import ThemesSection from "../components/themes-section"
-import FoundersSection from "../components/founders-section"
-import { Search } from "lucide-react"
-import Link from "next/link"
-import AppLogo from "../components/app-logo"
+import { getHeroCards } from "@/actions/hero-actions";
+import { getThemes } from "@/actions/theme-actions";
+import { getFounders } from "@/actions/founder-actions";
+import HeroSection from "../components/hero-section";
+import ThemesSection from "../components/themes-section";
+import FoundersSection from "../components/founders-section";
+import { Search } from "lucide-react";
+import Link from "next/link";
+import AppLogo from "../components/app-logo";
 
 export default async function DiscoverPage() {
   // Fetch all data at the page level
-  const [heroCards, themes, founders] = await Promise.all([getHeroCards(), getThemes(), getFounders()])
+  const [heroCards, themes, founders] = await Promise.all([
+    getHeroCards(),
+    getThemes(),
+    getFounders(),
+  ]);
 
   return (
     <div className="h-full bg-background overflow-y-auto modern-scrollbar">
@@ -27,7 +31,7 @@ export default async function DiscoverPage() {
         </div>
       </div>
 
-      {/* Hero Section */}
+      {/* Hero  Section */}
       <HeroSection heroCards={heroCards} />
 
       {/* Themes Section */}
@@ -36,5 +40,5 @@ export default async function DiscoverPage() {
       {/* Trending Founders */}
       <FoundersSection founders={founders} />
     </div>
-  )
+  );
 }
