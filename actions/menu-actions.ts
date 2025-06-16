@@ -1,22 +1,36 @@
-"use server"
+"use server";
 
-import { readFile } from "fs/promises"
-import path from "path"
-import type { MenuItem } from "@/types"
-
-// Helper function to read JSON files
-async function readJsonFile<T>(filePath: string): Promise<T> {
-  try {
-    const fullPath = path.join(process.cwd(), filePath)
-    const fileContents = await readFile(fullPath, "utf8")
-    return JSON.parse(fileContents) as T
-  } catch (error) {
-    console.error(`Error reading file ${filePath}:`, error)
-    throw new Error(`Failed to read data from ${filePath}`)
-  }
-}
+import type { MenuItem } from "@/types";
 
 // Menu Items
 export async function getMenuItems(): Promise<MenuItem[]> {
-  return readJsonFile<MenuItem[]>("data/menu-items.json")
+  const menuItems: MenuItem[] = [
+    {
+      id: "appearance",
+      label: "Appearance",
+      icon: "moon",
+      path: "/more/settings/appearance",
+      iconBg: "bg-purple-500/10",
+      iconColor: "text-purple-600 dark:text-purple-400",
+      showChevron: true,
+    },
+    {
+      id: "settings",
+      label: "Settings",
+      icon: "settings",
+      path: "/settings",
+      iconBg: "bg-secondary",
+      iconColor: "text-secondary-foreground",
+    },
+    {
+      id: "privacy",
+      label: "Privacy & Security",
+      icon: "shield",
+      path: "/privacy",
+      iconBg: "bg-red-500/10",
+      iconColor: "text-red-600 dark:text-red-400",
+    },
+  ];
+
+  return menuItems;
 }

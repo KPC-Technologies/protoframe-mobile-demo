@@ -1,4 +1,4 @@
-{
+export const conversations = {
   "1": {
     "user": {
       "id": "1",
