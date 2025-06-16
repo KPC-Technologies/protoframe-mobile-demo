@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default light theme */
+  :root {
+    --background: 210 40% 96%; /* Slightly darker base background */
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%; /* Pure white with transparency overlay */
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    --text-scale: 1;
+
+    /* Card overlay system */
+    --card-overlay: rgba(255, 255, 255, 0.7); /* White overlay for light mode */
+    --card-overlay-hover: rgba(255, 255, 255, 0.9);
+  }
+
+  /* System dark theme - applies automatically */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 222.2 24% 10%; /* More balanced dark background */
+      --foreground: 210 40% 98%; /* High contrast white text */
+      --card: 222.2 24% 13%; /* Slightly lighter card background */
+      --card-foreground: 210 40% 98%; /* High contrast white text */
+      --popover: 222.2 24% 13%;
+      --popover-foreground: 210 40% 98%;
+      --primary: 217.2 91.2% 65%; /* Brighter primary for better contrast */
+      --primary-foreground: 222.2 84% 4.9%;
+      --secondary: 217.2 32.6% 17.5%;
+      --secondary-foreground: 210 40% 98%;
+      --muted: 217.2 32.6% 17.5%;
+      --muted-foreground: 215 20.2% 70%; /* Lighter muted text for better readability */
+      --accent: 217.2 32.6% 17.5%;
+      --accent-foreground: 210 40% 98%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 210 40% 98%;
+      --border: 217.2 32.6% 17.5%;
+      --input: 217.2 32.6% 17.5%;
+      --ring: 224.3 76.3% 94.1%;
+
+      /* Card overlay system */
+      --card-overlay: rgba(255, 255, 255, 0.05); /* Subtle white overlay for dark mode */
+      --card-overlay-hover: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  /* Manual dark theme override - takes precedence over system */
+  .dark {
+    --background: 222.2 24% 10%; /* More balanced dark background */
+    --foreground: 210 40% 98%; /* High contrast white text */
+    --card: 222.2 24% 13%; /* Slightly lighter card background */
+    --card-foreground: 210 40% 98%; /* High contrast white text */
+    --popover: 222.2 24% 13%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 65%; /* Brighter primary for better contrast */
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 70%; /* Lighter muted text for better readability */
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Card overlay system */
+    --card-overlay: rgba(255, 255, 255, 0.05); /* Subtle white overlay for dark mode */
+    --card-overlay-hover: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Manual light theme override - takes precedence over system */
+  .light {
+    --background: 210 40% 96%; /* Slightly darker base background */
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%; /* Pure white with transparency overlay */
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    /* Card overlay system */
+    --card-overlay: rgba(255, 255, 255, 0.7); /* White overlay for light mode */
+    --card-overlay-hover: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Ensure high contrast for headers in dark mode */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-foreground;
+  }
+
+  /* Ensure proper contrast for interactive elements */
+  button,
+  a {
+    @apply text-foreground;
+  }
+
+  /* Override any low contrast text in dark mode */
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: hsl(210 40% 98%) !important; /* Force high contrast white */
+  }
+
+  .dark .text-foreground {
+    color: hsl(210 40% 98%) !important; /* Ensure foreground text is always readable */
+  }
+
+  /* Improve muted text contrast in dark mode */
+  .dark .text-muted-foreground {
+    color: hsl(215 20.2% 75%) !important; /* Lighter than default for better readability */
+  }
+}
+
+/* Phone content text scaling - only applies to scrollable content, NOT navigation */
+.phone-content-scrollable {
+  font-size: calc(1rem * var(--text-scale));
+}
+
+.phone-content-scrollable h1 {
+  font-size: calc(1.5rem * var(--text-scale));
+}
+
+.phone-content-scrollable h2 {
+  font-size: calc(1.25rem * var(--text-scale));
+}
+
+.phone-content-scrollable h3 {
+  font-size: calc(1.125rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-2xl {
+  font-size: calc(1.5rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-xl {
+  font-size: calc(1.25rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-lg {
+  font-size: calc(1.125rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-base {
+  font-size: calc(1rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-sm {
+  font-size: calc(0.875rem * var(--text-scale));
+}
+
+.phone-content-scrollable .text-xs {
+  font-size: calc(0.75rem * var(--text-scale));
+}
+
+/* Bottom navigation should maintain consistent sizing */
+.bottom-navigation {
+  font-size: 0.75rem; /* Fixed text-xs size */
+}
+
+.bottom-navigation .text-xs {
+  font-size: 0.75rem !important; /* Override any scaling */
+}
+
+/* Modern Scrollbar Styles */
+@layer utilities {
+  /* Webkit browsers (Chrome, Safari, newer Edge) */
+  .modern-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .modern-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .modern-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+  }
+
+  .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(107, 114, 128, 0.7);
+  }
+
+  /* Firefox */
+  .modern-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  /* Dark mode scrollbar */
+  .dark .modern-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.3);
+  }
+
+  .dark .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.5);
+  }
+
+  .dark .modern-scrollbar {
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  /* Motion reduction utilities - only applies to scrollable content */
+  .motion-reduce .phone-content-scrollable * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-reduce .phone-content-scrollable .animate-spin {
+    animation: none !important;
+  }
+
+  .motion-reduce .phone-content-scrollable .transition-all,
+  .motion-reduce .phone-content-scrollable .transition-colors,
+  .motion-reduce .phone-content-scrollable .transition-opacity {
+    transition: none !important;
+  }
+
+  /* Enhanced card system with overlays */
+  .card-layered {
+    background: linear-gradient(var(--card-overlay), var(--card-overlay)), hsl(var(--card));
+    @apply border border-border;
+  }
+
+  .card-layered-hover {
+    background: linear-gradient(var(--card-overlay-hover), var(--card-overlay-hover)), hsl(var(--card));
+    @apply border border-border;
+  }
+
+  .card-interactive-layered {
+    background: linear-gradient(var(--card-overlay), var(--card-overlay)), hsl(var(--card));
+    @apply border border-border transition-all duration-200;
+  }
+
+  .card-interactive-layered:hover {
+    background: linear-gradient(var(--card-overlay-hover), var(--card-overlay-hover)), hsl(var(--card));
+    @apply -translate-y-0.5;
+  }
+
+  /* Alternative approach using backdrop-filter for modern browsers */
+  .card-glass {
+    @apply bg-card/80 backdrop-blur-sm border border-border;
+  }
+
+  .card-glass-hover {
+    @apply bg-card/90 backdrop-blur-sm border border-border;
+  }
+
+  /* Accessibility utilities for high contrast */
+  .text-high-contrast {
+    @apply text-foreground;
+  }
+
+  .dark .text-high-contrast {
+    color: hsl(210 40% 98%) !important;
+  }
+
+  /* Ensure proper contrast for specific text elements */
+  .heading-contrast {
+    @apply text-foreground font-semibold;
+  }
+
+  .dark .heading-contrast {
+    color: hsl(210 40% 98%) !important;
+  }
+
+  .subheading-contrast {
+    @apply text-muted-foreground;
+  }
+
+  .dark .subheading-contrast {
+    color: hsl(215 20.2% 75%) !important;
+  }
+
+  /* Elegant, subtle background animation with increased opacity */
+  @keyframes gentle-float {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(30px, -20px);
+    }
+  }
+
+  @keyframes soft-glow {
+    0%,
+    100% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* Single elegant animation */
+  .animate-gentle-float {
+    animation: gentle-float 15s ease-in-out infinite;
+  }
+
+  .animate-soft-glow {
+    animation: soft-glow 6s ease-in-out infinite;
+  }
+
+  /* Respect motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-gentle-float,
+    .animate-soft-glow {
+      animation: none;
+    }
+  }
+}
