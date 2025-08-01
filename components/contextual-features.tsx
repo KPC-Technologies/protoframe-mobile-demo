@@ -41,7 +41,7 @@ const ContextualFeatures = memo(function ContextualFeatures() {
   const currentScreen = useMemo(() => {
     // Remove leading slash and get the first segment
     const segments = pathname.split("/").filter(Boolean);
-    return segments[0] || "discover"; // Default to discover if no path
+    return segments[0] || "notes"; // Default to notes if no path (root page)
   }, [pathname]);
 
   useEffect(() => {
