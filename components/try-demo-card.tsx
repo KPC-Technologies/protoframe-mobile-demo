@@ -1,27 +1,35 @@
 "use client";
 
-import { QrCode, ExternalLink, Share2, Check, Loader2 } from "lucide-react";
+import {
+  QrCode,
+  ExternalLink,
+  Share2,
+  Check,
+  Loader2,
+  Home,
+  MapPin,
+} from "lucide-react";
 import QRCodeSVG from "react-qr-code";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function TryDemoCard() {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const [loading, setLoading] = useState({ signup: false, share: false });
+  const [useCurrentPage, setUseCurrentPage] = useState(false);
+  const [demoUrl, setDemoUrl] = useState("https://example.com");
+  const pathname = usePathname();
 
-  // Fixed URL for the demo - always points to the home page
-  const getDemoUrl = () => {
-    // In a real app, you'd use the actual domain
-    // For demo purposes, we'll use a placeholder domain
-    const baseUrl =
-      typeof window !== "undefined"
-        ? window.location.origin
-        : "https://example.com";
-    return baseUrl; // Always point to home page
-  };
-
-  const demoUrl = getDemoUrl();
+  // Update demo URL when pathname changes or toggle changes
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const baseUrl = window.location.origin;
+      const currentUrl = baseUrl + pathname;
+      setDemoUrl(useCurrentPage ? currentUrl : baseUrl);
+    }
+  }, [pathname, useCurrentPage]);
 
   const handleShare = async () => {
     setLoading((prev) => ({ ...prev, share: true }));
@@ -69,7 +77,32 @@ export default function TryDemoCard() {
   };
 
   return (
-    <div className="card-interactive-layered rounded-xl p-6 mb-8">
+    <div className="card-interactive-layered rounded-xl p-6 relative w-full mx-auto">
+      {/* Toggle in upper right */}
+      <div className="absolute top-4 right-4">
+        <button
+          onClick={() => setUseCurrentPage(!useCurrentPage)}
+          className="group relative p-2 bg-background/50 backdrop-blur-sm border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-background/80 transition-all duration-200"
+          title={
+            useCurrentPage ? "Switch to home page" : "Switch to current page"
+          }
+        >
+          {useCurrentPage ? (
+            <MapPin className="w-4 h-4" />
+          ) : (
+            <Home className="w-4 h-4" />
+          )}
+
+          {/* Hover tooltip */}
+          <div className="absolute bottom-full right-0 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
+            {useCurrentPage
+              ? "Toggle to display QR code based on home page"
+              : "Toggle to display QR code based on current page"}
+            <div className="absolute top-full right-3 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
+          </div>
+        </button>
+      </div>
+
       <div className="flex items-center space-x-4 mb-4">
         <div className="w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center">
           <QrCode className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
@@ -109,7 +142,13 @@ export default function TryDemoCard() {
       {/* Info Text - Moved below QR code */}
       <div className="flex items-center justify-center space-x-2 text-xs text-muted-foreground mb-6">
         <ExternalLink className="w-3 h-3" />
-        <span>Opens the demo app on any device</span>
+        <span>
+          {useCurrentPage
+            ? `Opens ${
+                pathname === "/" ? "home page" : `this page (${pathname})`
+              } on any device`
+            : "Opens the demo app home page on any device"}
+        </span>
       </div>
 
       {/* CTA Buttons */}

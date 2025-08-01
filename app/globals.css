@@ -56,7 +56,12 @@
       --ring: 224.3 76.3% 94.1%;
 
       /* Card overlay system */
-      --card-overlay: rgba(255, 255, 255, 0.05); /* Subtle white overlay for dark mode */
+      --card-overlay: rgba(
+        255,
+        255,
+        255,
+        0.05
+      ); /* Subtle white overlay for dark mode */
       --card-overlay-hover: rgba(255, 255, 255, 0.1);
     }
   }
@@ -84,7 +89,12 @@
     --ring: 224.3 76.3% 94.1%;
 
     /* Card overlay system */
-    --card-overlay: rgba(255, 255, 255, 0.05); /* Subtle white overlay for dark mode */
+    --card-overlay: rgba(
+      255,
+      255,
+      255,
+      0.05
+    ); /* Subtle white overlay for dark mode */
     --card-overlay-hover: rgba(255, 255, 255, 0.1);
   }
 
@@ -151,12 +161,16 @@
   }
 
   .dark .text-foreground {
-    color: hsl(210 40% 98%) !important; /* Ensure foreground text is always readable */
+    color: hsl(
+      210 40% 98%
+    ) !important; /* Ensure foreground text is always readable */
   }
 
   /* Improve muted text contrast in dark mode */
   .dark .text-muted-foreground {
-    color: hsl(215 20.2% 75%) !important; /* Lighter than default for better readability */
+    color: hsl(
+      215 20.2% 75%
+    ) !important; /* Lighter than default for better readability */
   }
 }
 
@@ -224,6 +238,7 @@
 
   .modern-scrollbar::-webkit-scrollbar-thumb {
     background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
   }
 
   .modern-scrollbar::-webkit-scrollbar-thumb:hover {
@@ -278,22 +293,32 @@
 
   /* Enhanced card system with overlays */
   .card-layered {
-    background: linear-gradient(var(--card-overlay), var(--card-overlay)), hsl(var(--card));
+    background: linear-gradient(var(--card-overlay), var(--card-overlay)),
+      hsl(var(--card));
     @apply border border-border;
   }
 
   .card-layered-hover {
-    background: linear-gradient(var(--card-overlay-hover), var(--card-overlay-hover)), hsl(var(--card));
+    background: linear-gradient(
+        var(--card-overlay-hover),
+        var(--card-overlay-hover)
+      ),
+      hsl(var(--card));
     @apply border border-border;
   }
 
   .card-interactive-layered {
-    background: linear-gradient(var(--card-overlay), var(--card-overlay)), hsl(var(--card));
+    background: linear-gradient(var(--card-overlay), var(--card-overlay)),
+      hsl(var(--card));
     @apply border border-border transition-all duration-200;
   }
 
   .card-interactive-layered:hover {
-    background: linear-gradient(var(--card-overlay-hover), var(--card-overlay-hover)), hsl(var(--card));
+    background: linear-gradient(
+        var(--card-overlay-hover),
+        var(--card-overlay-hover)
+      ),
+      hsl(var(--card));
     @apply -translate-y-0.5;
   }
 

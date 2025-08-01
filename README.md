@@ -1,30 +1,62 @@
-# Connect with ProtoFrame
+# ProtoFrame Mobile
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+A mobile-first demo environment for showcasing ProtoFrame applications with an interactive phone simulator.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/kpc-technologies/v0-connect-with-proto-frame)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/OeTQbeX1DVQ)
+## Features
 
-## Overview
+- 📱 **Phone Simulator** - Realistic mobile device frame with responsive scaling
+- 🎯 **QR Code Demo** - Scan to test on actual mobile devices
+- 🎨 **Contextual Features** - Dynamic feature cards that adapt to current screen
+- 📱 **Mobile-First Design** - Optimized for mobile viewing and interaction
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+## Quick Start
 
-## Deployment
+```bash
+# Install dependencies
+npm install
 
-Your project is live at:
+# Start development server
+npm run dev
 
-**[https://vercel.com/kpc-technologies/v0-connect-with-proto-frame](https://vercel.com/kpc-technologies/v0-connect-with-proto-frame)**
+# Build for production
+npm run build
+```
 
-## Build your app
+## Tech Stack
 
-Continue building your app on:
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Radix UI** - Accessible components
+- **Lucide React** - Icons
 
-**[https://v0.dev/chat/projects/OeTQbeX1DVQ](https://v0.dev/chat/projects/OeTQbeX1DVQ)**
+## Project Structure
 
-## How It Works
+```
+├── app/                 # Next.js app directory
+├── components/          # React components
+│   ├── phone.tsx       # Phone simulator
+│   ├── protoframe-mobile.tsx  # Main layout
+│   └── ui/             # Reusable UI components
+├── data/               # Feature data
+├── lib/                # Utilities
+└── types/              # TypeScript definitions
+```
 
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+## Usage
+
+The main component `ProtoFrameMobile` wraps your app content in a phone simulator with demo features. Include it in your layout:
+
+```tsx
+import ProtoFrameMobile from "@/components/protoframe-mobile";
+
+export default function Layout({ children }) {
+  return <ProtoFrameMobile>{children}</ProtoFrameMobile>;
+}
+```
+
+## Demo Features
+
+- **QR Code Generation** - Automatically generates QR codes for easy mobile testing
+- **Share Functionality** - Native sharing with fallback to clipboard
+- **Responsive Layout** - Adapts to different screen sizes
+- **Performance Optimized** - Deferred animations and efficient rendering
