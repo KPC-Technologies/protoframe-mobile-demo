@@ -32,7 +32,7 @@ protoframe-connect/
 
 - **Phone Component**: Renders the phone frame and displays `children` content
 - **ProtoFrameMobile**: Main container that orchestrates the layout (with deferred animations)
-- **ContextualFeatures**: Displays 3-4 features based on current page (with dynamic icon loading)
+- **ContextualFeatures**: Displays up to 3 features based on current page (with dynamic icon loading)
 - **TryDemoCard**: QR code and sharing functionality
 - **Data System**: Dynamic data loading with in-memory caching
 - **Loading State**: Custom loading component for better UX
@@ -47,32 +47,172 @@ The `children` prop in each page component populates the phone screen content. T
 - **Interactive**: Include buttons, forms, or interactive elements
 - **Realistic**: Mimic actual app screens with proper spacing and typography
 - **Responsive**: Use Tailwind CSS classes for responsive design
+- **Scrollable**: Main content area must be scrollable with `overflow-y-auto`
 
-**Example Page Structure:**
+#### Layout Structure Requirements
+
+**CRITICAL LAYOUT RULES:**
+
+1. **Phone Container**: Use `min-h-screen` for the main container
+2. **Header**: Fixed at top with `sticky top-0 z-10` or `fixed top-0 z-10`
+3. **Main Content**: Must be scrollable with `overflow-y-auto` and proper height constraints
+4. **Bottom Navigation**: **MUST include `<BottomNavigation />` component** - this is NOT automatically included in the phone frame
+
+**Example Page Structure with Proper Scrolling:**
 
 ```tsx
 // app/example-page/page.tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
 export default function ExamplePage() {
   return (
-    <div className="min-h-screen bg-background p-4">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Page Title</h1>
-        <button className="p-2 rounded-full bg-primary/10">
-          <Icon className="w-5 h-5" />
-        </button>
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Fixed Header */}
+      <div className="sticky top-0 z-10 bg-background border-b p-4">
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl font-bold">Page Title</h1>
+          <button className="p-2 rounded-full bg-primary/10">
+            <Icon className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
-      {/* Main Content */}
-      <div className="space-y-4">{/* Your mobile app content here */}</div>
+      {/* Scrollable Main Content */}
+      <div className="flex-1 overflow-y-auto p-4">
+        <div className="space-y-4">
+          {/* Your mobile app content here */}
+          {/* This area will scroll when content exceeds viewport */}
+        </div>
+      </div>
+
+      {/* Bottom Navigation - REQUIRED for navigation */}
+      <BottomNavigation />
     </div>
   );
 }
 ```
 
-### 2. Features System (3-4 Features Per Screen)
+#### Height Calculation Guidelines
 
-Each page can have up to 3-4 contextual features displayed in the right panel. Features are defined in data files.
+When using fixed/sticky headers and bottom navigation:
+
+1. **Header Height**: Typically 60-80px (p-4 = 16px top/bottom + content)
+2. **Bottom Navigation Height**: Typically 60-80px (py-2 = 8px top/bottom + content)
+3. **Main Content**: Should use `flex-1` to fill remaining space
+4. **Content Padding**: Use `p-4` for consistent spacing
+
+**Alternative Layout with Fixed Positioning:**
+
+```tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
+export default function ExamplePage() {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Fixed Header */}
+      <div className="fixed top-0 left-0 right-0 z-10 bg-background border-b p-4">
+        <h1 className="text-xl font-bold">Page Title</h1>
+      </div>
+
+      {/* Main Content with top/bottom padding for fixed elements */}
+      <div className="pt-16 pb-16 overflow-y-auto min-h-screen">
+        <div className="p-4 space-y-4">
+          {/* Your mobile app content here */}
+        </div>
+      </div>
+
+      {/* Bottom Navigation - REQUIRED for navigation */}
+      <BottomNavigation />
+    </div>
+  );
+}
+```
+
+### 2. Bottom Navigation Implementation
+
+**CRITICAL**: The bottom navigation must be included in every page's content to ensure proper navigation functionality. The navigation component is NOT automatically included in the phone frame.
+
+#### Navigation Integration Requirements
+
+1. **Include BottomNavigation in Every Page**: Each page must import and include the BottomNavigation component
+2. **Use Next.js Link Components**: Navigation buttons use Next.js Link components for proper client-side routing
+3. **Active State Management**: The navigation automatically highlights the current page based on the URL
+4. **Responsive Design**: Navigation adapts to different screen sizes with proper touch targets
+
+#### Implementation Pattern
+
+```tsx
+// app/your-page/page.tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
+export default function YourPage() {
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Fixed Header */}
+      <div className="sticky top-0 z-10 bg-background border-b p-4">
+        <h1 className="text-xl font-bold">Page Title</h1>
+      </div>
+
+      {/* Scrollable Main Content */}
+      <div className="flex-1 overflow-y-auto p-4">
+        <div className="space-y-4">{/* Your mobile app content here */}</div>
+      </div>
+
+      {/* Bottom Navigation - REQUIRED for navigation */}
+      <BottomNavigation />
+    </div>
+  );
+}
+```
+
+#### Navigation Tabs Available
+
+The bottom navigation includes these tabs by default:
+
+- **Discover** (`/`) - Home/Discovery page
+- **DMs** (`/messages`) - Messaging interface
+- **Connect** (`/connect`) - Primary action button (larger, centered)
+- **Activity** (`/activity`) - Activity feed
+- **More** (`/more`) - Settings and additional options
+
+#### Custom Navigation Implementation
+
+If you need custom navigation, ensure you:
+
+1. **Use Next.js Link**: Import and use `Link` from `next/link`
+2. **Include Active States**: Use `usePathname()` from `next/navigation` to determine active state
+3. **Maintain Touch Targets**: Ensure buttons are at least 44px tall for mobile accessibility
+4. **Follow Design Patterns**: Use consistent styling with the existing navigation
+
+```tsx
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export default function CustomNavigation() {
+  const pathname = usePathname();
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-10 bg-background border-t">
+      <div className="flex items-center justify-around py-2">
+        <Link
+          href="/"
+          className={`flex flex-col items-center space-y-1 p-2 ${
+            pathname === "/" ? "text-primary" : "text-muted-foreground"
+          }`}
+        >
+          <Icon className="w-5 h-5" />
+          <span className="text-xs">Home</span>
+        </Link>
+        {/* Additional navigation items */}
+      </div>
+    </div>
+  );
+}
+```
+
+### 3. Features System (Up to 3 Features Per Screen)
+
+Each page can have up to 3 contextual features displayed in the right panel. Features are defined in data files.
 
 #### Feature Structure
 
@@ -323,10 +463,18 @@ The root layout (`app/layout.tsx`) provides default metadata that can be overrid
 
    ```tsx
    // app/your-page/page.tsx
+   import BottomNavigation from "@/components/bottom-navigation";
+
    export default function YourPage() {
      return (
-       <div className="min-h-screen bg-background p-4">
+       <div className="min-h-screen bg-background flex flex-col">
          {/* Your mobile app content */}
+         <div className="flex-1 overflow-y-auto p-4">
+           {/* Your content here */}
+         </div>
+
+         {/* Bottom Navigation - REQUIRED for navigation */}
+         <BottomNavigation />
        </div>
      );
    }
@@ -386,10 +534,79 @@ The root layout (`app/layout.tsx`) provides default metadata that can be overrid
 3. **Check features**: Ensure 3-4 features appear in the right panel
 4. **Test responsiveness**: Verify layout works on different screen sizes
 5. **Check metadata**: Use browser dev tools to verify meta tags
+6. **Test scrolling**: Ensure main content scrolls properly and headers/navigation remain fixed
+
+## Scrolling and Layout Best Practices
+
+### Critical Requirements
+
+1. **Main Content Must Be Scrollable**: Always use `overflow-y-auto` on the main content area
+2. **Fixed Navigation**: Bottom navigation should be `fixed` or `sticky` and always visible
+3. **Proper Height Calculation**: Main content height should account for header and navigation heights
+4. **Z-Index Management**: Use proper z-index values to ensure elements stack correctly
+
+### Layout Patterns
+
+#### Pattern 1: Flexbox Layout (Recommended)
+
+```tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
+<div className="min-h-screen bg-background flex flex-col">
+  {/* Header - Fixed */}
+  <div className="sticky top-0 z-10 bg-background border-b p-4">
+    <h1>Header Content</h1>
+  </div>
+
+  {/* Main Content - Scrollable */}
+  <div className="flex-1 overflow-y-auto">
+    <div className="p-4 space-y-4">{/* Your content here */}</div>
+  </div>
+
+  {/* Bottom Navigation - REQUIRED for navigation */}
+  <BottomNavigation />
+</div>;
+```
+
+#### Pattern 2: Fixed Positioning
+
+```tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
+<div className="min-h-screen bg-background">
+  {/* Fixed Header */}
+  <div className="fixed top-0 left-0 right-0 z-10 bg-background border-b p-4">
+    <h1>Header Content</h1>
+  </div>
+
+  {/* Main Content with padding for fixed elements */}
+  <div className="pt-16 pb-16 overflow-y-auto min-h-screen">
+    <div className="p-4 space-y-4">{/* Your content here */}</div>
+  </div>
+
+  {/* Bottom Navigation - REQUIRED for navigation */}
+  <BottomNavigation />
+</div>;
+```
+
+### Common Mistakes to Avoid
+
+1. **❌ No overflow-y-auto**: Content becomes inaccessible when it exceeds viewport
+2. **❌ Fixed elements without proper spacing**: Content gets hidden behind fixed headers/navigation
+3. **❌ Missing z-index**: Elements overlap incorrectly
+4. **❌ Incorrect height calculations**: Content doesn't fill available space properly
+
+### Testing Scrolling Behavior
+
+1. **Add enough content** to exceed the viewport height
+2. **Verify headers stay fixed** when scrolling
+3. **Check bottom navigation** remains visible and accessible
+4. **Test on different screen sizes** to ensure responsive behavior
+5. **Verify smooth scrolling** without layout shifts
 
 ## Common Patterns
 
-### Authentication Screen
+### Authentication Screen (Centered Layout)
 
 ```tsx
 export default function AuthPage() {
@@ -420,19 +637,22 @@ export default function AuthPage() {
 }
 ```
 
-### Dashboard Screen
+### Dashboard Screen (With Scrolling)
 
 ```tsx
+import BottomNavigation from "@/components/bottom-navigation";
+
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="p-4 border-b">
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Fixed Header */}
+      <div className="sticky top-0 z-10 bg-background border-b p-4">
         <h1 className="text-xl font-bold">Dashboard</h1>
       </div>
 
-      {/* Content */}
-      <div className="p-4 space-y-4">
+      {/* Scrollable Content */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="p-4 space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-card p-4 rounded-lg">
             <h3 className="font-semibold">Total Users</h3>
@@ -458,6 +678,9 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Bottom Navigation - REQUIRED for navigation */}
+      <BottomNavigation />
     </div>
   );
 }
@@ -467,11 +690,12 @@ export default function DashboardPage() {
 
 ### Common Issues
 
-1. **Features not showing**: Ensure data file name matches page name (defaults to "discover" for home page)
-2. **Content not displaying**: Check that page component returns valid JSX
-3. **Metadata not updating**: Verify metadata export is correct
-4. **Layout issues**: Use proper Tailwind classes for mobile design
-5. **Performance issues**: Heavy animations are deferred for better loading performance
+1. **Navigation not working**: **CRITICAL** - Ensure `<BottomNavigation />` component is included in every page
+2. **Features not showing**: Ensure data file name matches page name (defaults to "discover" for home page)
+3. **Content not displaying**: Check that page component returns valid JSX
+4. **Metadata not updating**: Verify metadata export is correct
+5. **Layout issues**: Use proper Tailwind classes for mobile design
+6. **Performance issues**: Heavy animations are deferred for better loading performance
 
 ### Debug Steps
 
