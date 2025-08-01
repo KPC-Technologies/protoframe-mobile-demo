@@ -53,7 +53,7 @@ The `children` prop in each page component populates the phone screen content. T
 
 **CRITICAL LAYOUT RULES:**
 
-1. **Phone Container**: Use `min-h-screen` for the main container
+1. **Phone Container**: Use flexbox layout with `flex flex-col` for the main container (NOT `min-h-screen` - the phone is a component within the screen)
 2. **Header**: Fixed at top with `sticky top-0 z-10` or `fixed top-0 z-10`
 3. **Main Content**: Must be scrollable with `overflow-y-auto` and proper height constraints
 4. **Bottom Navigation**: **MUST include `<BottomNavigation />` component** - this is NOT automatically included in the phone frame
@@ -66,7 +66,7 @@ import BottomNavigation from "@/components/bottom-navigation";
 
 export default function ExamplePage() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="bg-background flex flex-col">
       {/* Fixed Header */}
       <div className="sticky top-0 z-10 bg-background border-b p-4">
         <div className="flex items-center justify-between">
@@ -108,14 +108,14 @@ import BottomNavigation from "@/components/bottom-navigation";
 
 export default function ExamplePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       {/* Fixed Header */}
       <div className="fixed top-0 left-0 right-0 z-10 bg-background border-b p-4">
         <h1 className="text-xl font-bold">Page Title</h1>
       </div>
 
       {/* Main Content with top/bottom padding for fixed elements */}
-      <div className="pt-16 pb-16 overflow-y-auto min-h-screen">
+      <div className="pt-16 pb-16 overflow-y-auto">
         <div className="p-4 space-y-4">
           {/* Your mobile app content here */}
         </div>
@@ -467,7 +467,7 @@ The root layout (`app/layout.tsx`) provides default metadata that can be overrid
 
    export default function YourPage() {
      return (
-       <div className="min-h-screen bg-background flex flex-col">
+       <div className="bg-background flex flex-col">
          {/* Your mobile app content */}
          <div className="flex-1 overflow-y-auto p-4">
            {/* Your content here */}
@@ -544,6 +544,7 @@ The root layout (`app/layout.tsx`) provides default metadata that can be overrid
 2. **Fixed Navigation**: Bottom navigation should be `fixed` or `sticky` and always visible
 3. **Proper Height Calculation**: Main content height should account for header and navigation heights
 4. **Z-Index Management**: Use proper z-index values to ensure elements stack correctly
+5. **Height Constraints**: **NEVER use `h-screen` within the phone component** - the phone is a component within the screen, so use flexbox with `flex-1` to allow content to grow and fill available space
 
 ### Layout Patterns
 
@@ -552,7 +553,7 @@ The root layout (`app/layout.tsx`) provides default metadata that can be overrid
 ```tsx
 import BottomNavigation from "@/components/bottom-navigation";
 
-<div className="min-h-screen bg-background flex flex-col">
+<div className="bg-background flex flex-col">
   {/* Header - Fixed */}
   <div className="sticky top-0 z-10 bg-background border-b p-4">
     <h1>Header Content</h1>
@@ -573,14 +574,14 @@ import BottomNavigation from "@/components/bottom-navigation";
 ```tsx
 import BottomNavigation from "@/components/bottom-navigation";
 
-<div className="min-h-screen bg-background">
+<div className="bg-background">
   {/* Fixed Header */}
   <div className="fixed top-0 left-0 right-0 z-10 bg-background border-b p-4">
     <h1>Header Content</h1>
   </div>
 
   {/* Main Content with padding for fixed elements */}
-  <div className="pt-16 pb-16 overflow-y-auto min-h-screen">
+  <div className="pt-16 pb-16 overflow-y-auto">
     <div className="p-4 space-y-4">{/* Your content here */}</div>
   </div>
 
@@ -611,7 +612,7 @@ import BottomNavigation from "@/components/bottom-navigation";
 ```tsx
 export default function AuthPage() {
   return (
-    <div className="min-h-screen bg-background p-6 flex flex-col justify-center">
+    <div className="bg-background p-6 flex flex-col justify-center">
       <div className="text-center mb-8">
         <h1 className="text-2xl font-bold mb-2">Welcome Back</h1>
         <p className="text-muted-foreground">Sign in to continue</p>
@@ -644,7 +645,7 @@ import BottomNavigation from "@/components/bottom-navigation";
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="bg-background flex flex-col">
       {/* Fixed Header */}
       <div className="sticky top-0 z-10 bg-background border-b p-4">
         <h1 className="text-xl font-bold">Dashboard</h1>
